@@ -1,7 +1,7 @@
 const employees = [
-      { id: 1, name: 'John Doe', age: 30, department: 'IT', salary: 50000 },
-      { id: 2, name: 'Alice Smith', age: 28, department: 'HR', salary: 45000 },
-      { id: 3, name: 'Bob Johnson', age: 35, department: 'Finance', salary: 60000 },
+      { id: 1, name: 'John Doe', age: 30, department: 'IT', salary: 50000, specialization:'Javascript' },
+      { id: 2, name: 'Alice Smith', age: 28, department: 'HR', salary: 45000, specialization: 'Python' },
+      { id: 3, name: 'Bob Johnson', age: 35, department: 'Finance', salary: 60000, specialization: 'Java' },
     ];
 
 // Function to display informations about all employees
@@ -35,7 +35,18 @@ function findEmployeeById(employeeId) {
         document.getElementById('employeesDetails').innerHTML =
             `<p>${foundEmployee.id}: ${foundEmployee.name} - ${foundEmployee.department} - ${foundEmployee.salary}`;
     } else {
-        document.getElementById('employeesDetails') = 
-            `no employee has been found with ID: ${employeeId}`;
+        document.getElementById('employeesDetails').innerHTML = 
+            `<p>no employee has been found with ID: ${employeeId}</p>`;
+    }
+}
+
+function findEmployeeBySpecialization(specialization) {
+    const foundEmployee = employees.find(employee => employee.specialization === specialization);
+    if (foundEmployee) {
+        document.getElementById('employeesDetails').innerHTML =
+            `<p>${foundEmployee.id}: ${foundEmployee.name} - ${foundEmployee.department} - ${foundEmployee.salary}`;
+    } else {
+        document.getElementById('employeesDetails').innerHTML = 
+            `<p>no employee has been found with Specialization: ${specialization}</p>`;
     }
 }
